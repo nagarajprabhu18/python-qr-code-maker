@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QR Code Maker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>QR Code Maker</h1>
+    <p>Create your own QR code instantly.</p>
+
+    <form method="POST">
+
+        <label>Enter Text or URL</label>
+
+        <textarea
+            name="data"
+            placeholder="Enter your website URL or text..."
+            required></textarea>
+
+        <label>QR Code Color</label>
+        <input type="color"
+               name="fill_color"
+               value="#000000">
+
+        <label>Background Color</label>
+        <input type="color"
+               name="back_color"
+               value="#ffffff">
+
+        <button type="submit">
+            Generate QR Code
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if qr_image %}
+        <div class="result">
+
+            <h2>Your QR Code</h2>
+
+            <img
+                src="{{ url_for('qr_preview') }}"
+                alt="Generated QR Code">
+
+            <a href="{{ url_for('download') }}"
+               class="download">
+                Download QR Code
+            </a>
+
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
